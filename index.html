@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Chicken Voice Runner</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud">
+      <div class="stat">Level: <span id="levelValue">1</span></div>
+      <div class="stat">Distance: <span id="distanceValue">0</span>m</div>
+      <div class="stat">Best: <span id="bestValue">0</span>m</div>
+    </section>
+
+    <canvas id="gameCanvas" width="360" height="640" aria-label="Chicken voice game"></canvas>
+
+    <section class="controls">
+      <button id="startBtn">Start Mic</button>
+      <label class="range-label" for="jumpThreshold">
+        Jump threshold
+        <input id="jumpThreshold" type="range" min="0.08" max="0.45" step="0.01" value="0.24" />
+      </label>
+      <div class="meter-wrap">
+        <span>Mic level</span>
+        <div class="meter"><div id="meterFill"></div></div>
+      </div>
+      <p id="statusText" class="status">Tap Start Mic, allow access, then make quiet and loud sounds.</p>
+      <p class="hint">Quiet sound = walk. Loud sound = jump.</p>
+    </section>
+  </main>
+
+  <div id="rotateBlocker" class="rotate-blocker" aria-hidden="true">
+    <div>
+      <h1>Rotate to Portrait</h1>
+      <p>This game runs in portrait mode only.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

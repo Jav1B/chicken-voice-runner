@@ -1,0 +1,162 @@
+:root {
+  --bg-1: #f8eede;
+  --bg-2: #ffd9a3;
+  --panel: #fff8ec;
+  --ink: #3b2a1a;
+  --accent: #ff9f1c;
+  --danger: #d7263d;
+  --ground: #7dbb47;
+  --sky: #8ed8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, #fff7ea 0%, var(--bg-1) 40%, var(--bg-2) 100%);
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.app-shell {
+  width: min(100vw, 440px);
+  height: 100dvh;
+  max-height: 920px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  min-height: 0;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 2px solid #e8c89f;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  border-radius: 14px;
+  border: 3px solid #e9b772;
+  background: linear-gradient(to bottom, var(--sky) 0%, #b4e6ff 50%, #d8f6ff 100%);
+}
+
+.controls {
+  background: var(--panel);
+  border: 2px solid #e8c89f;
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #2c1f12;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.range-label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.range-label input {
+  width: 100%;
+}
+
+.meter-wrap {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.meter {
+  width: 100%;
+  height: 12px;
+  border-radius: 20px;
+  background: #f2ddbf;
+  overflow: hidden;
+}
+
+#meterFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #49c25f 0%, #ffd43b 60%, #ff6b35 100%);
+  transition: width 80ms linear;
+}
+
+.status,
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.status {
+  min-height: 2.5em;
+}
+
+.rotate-blocker {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: rgba(31, 24, 16, 0.92);
+  color: #fff5e9;
+  z-index: 10;
+}
+
+.rotate-blocker h1 {
+  margin-top: 0;
+}
+
+@media (orientation: landscape) {
+  .rotate-blocker {
+    display: flex;
+  }
+
+  .app-shell {
+    filter: blur(4px) saturate(0.7);
+    pointer-events: none;
+  }
+}
